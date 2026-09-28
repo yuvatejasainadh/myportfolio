@@ -18,15 +18,71 @@ export const PERSONAL_INFO = {
   summary: "Applied AI Engineer and Systems Architect focused on engineering intelligent systems, real-time AI security frameworks, and resilient backend architectures. Experienced in taking production-oriented technology from concept and design to deployment.",
 };
 
-export const SOCIAL_LINKS = [
-  { name: "GitHub", url: "https://github.com/yuvatejasainadh", icon: "Github" },
-  { name: "LinkedIn", url: "https://www.linkedin.com/in/pala-yuvateja-sainadh-8848b8294/", icon: "Linkedin" },
-  { name: "X", url: "https://x.com/Yuvateja_003", icon: "SiX" },
-  { name: "LeetCode", url: "https://leetcode.com/u/yuvateja_sainadh_/", icon: "SiLeetcode" },
-  { name: "CodeChef", url: "https://www.codechef.com/users/yuvateja_003", icon: "SiCodechef" },
-  { name: "HackerRank", url: "https://www.hackerrank.com/profile/yuvatejasainadh1", icon: "SiHackerRank" },
-  { name: "Codeforces", url: "https://codeforces.com/profile/yuvateja_sainadh_", icon: "SiCodeforces" },
-  { name: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/user/yuvatejasainadh/", icon: "SiGeeksforgeeks" },
+export interface SocialLink {
+  name: string;
+  url: string;
+  icon: string;
+  handle?: string;
+}
+
+export const SOCIAL_LINKS: SocialLink[] = [
+  { 
+    name: "GitHub", 
+    url: "https://github.com/yuvatejasainadh", 
+    icon: "Github",
+    handle: "yuvatejasainadh"
+  },
+  { 
+    name: "LinkedIn", 
+    url: "https://www.linkedin.com/in/yuvateja-sainadh-b8b428321", 
+    icon: "Linkedin",
+    handle: "yuvateja-sainadh"
+  },
+  { 
+    name: "X", 
+    url: "https://x.com/Yuvateja_003", 
+    icon: "SiX",
+    handle: "@Yuvateja_003"
+  },
+  { 
+    name: "Instagram", 
+    url: "https://www.instagram.com/yuvatejasainadh.me?stkn=NmpwZGFsMDFnajc5", 
+    icon: "SiInstagram",
+    handle: "@yuvatejasainadh.me"
+  },
+];
+
+export const COMPETITIVE_PROGRAMMING: SocialLink[] = [
+  { 
+    name: "LeetCode", 
+    url: "https://leetcode.com/u/yuvateja_sainadh_/", 
+    icon: "SiLeetcode",
+    handle: "yuvateja_sainadh_"
+  },
+  { 
+    name: "CodeChef", 
+    url: "https://www.codechef.com/users/yuvateja_003", 
+    icon: "SiCodechef",
+    handle: "yuvateja_003"
+  },
+  { 
+    name: "HackerRank", 
+    url: "https://www.hackerrank.com/profile/yuvatejasainadh1", 
+    icon: "SiHackerRank",
+    handle: "yuvatejasainadh1"
+  },
+  { 
+    name: "Codeforces", 
+    url: "https://codeforces.com/profile/yuvateja_sainadh_", 
+    icon: "SiCodeforces",
+    handle: "yuvateja_sainadh_"
+  },
+  { 
+    name: "GeeksforGeeks", 
+    url: "https://www.geeksforgeeks.org/user/yuvatejasainadh/", 
+    icon: "SiGeeksforgeeks",
+    handle: "yuvatejasainadh"
+  },
 ];
 
 export const SKILLS = [

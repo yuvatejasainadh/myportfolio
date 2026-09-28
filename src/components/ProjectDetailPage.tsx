@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { PROJECTS, type ProjectStatus } from "../constants";
 import { Navbar } from "./Navbar";
+import { Footer } from "./Footer";
 import { useTheme } from "./ThemeContext";
 
 const statusBadgeStyles: Record<ProjectStatus, { bg: string; text: string; dot: string; border: string }> = {
@@ -347,6 +348,8 @@ export const ProjectDetailPage: React.FC = () => {
           </span>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 };

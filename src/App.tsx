@@ -4,57 +4,29 @@
  */
 
 import React, { useEffect, useRef, useState, lazy, Suspense } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { 
-  Github, 
-  Linkedin, 
   ArrowUpRight,
   Zap 
 } from 'lucide-react';
-import {
-  SiLeetcode,
-  SiCodechef,
-  SiCodeforces,
-  SiGeeksforgeeks,
-  SiHackerrank,
-  SiX
-} from "react-icons/si";
 import { TypeAnimation } from 'react-type-animation';
-import { 
-  PERSONAL_INFO, 
-  SOCIAL_LINKS, 
-  PROJECTS 
-} from './constants';
 import { AboutSection } from './components/AboutSection';
 import { SkillsSection } from './components/SkillsSection';
-import { CompetitiveProgramming } from './components/CompetitiveProgramming';
 import { ProjectDirectory } from './components/ProjectDirectory';
 import { ProjectDetailPage } from './components/ProjectDetailPage';
 import { EducationSection } from './components/EducationSection';
 import { ContactSection } from './components/ContactSection';
+import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { StaggeredWord } from './components/StaggeredWord';
 import { ScrollToTop } from './components/ScrollToTop';
 import { Button } from '@/components/ui/button';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { useTheme } from './components/ThemeContext';
 
 const Background3D = lazy(() => import('./components/Background3D'));
 
-const IconMap: Record<string, React.ReactNode> = {
-  Github: <Github className="w-5 h-5" />,
-  Linkedin: <Linkedin className="w-5 h-5" />,
-  SiX: <SiX className="w-5 h-5" />,
-  SiLeetcode: <SiLeetcode className="w-5 h-5" />,
-  SiCodechef: <SiCodechef className="w-5 h-5" />,
-  SiHackerRank: <SiHackerrank className="w-5 h-5" />,
-  SiCodeforces: <SiCodeforces className="w-5 h-5" />,
-  SiGeeksforgeeks: <SiGeeksforgeeks className="w-5 h-5" />,
-};
-
 const HomePage: React.FC = () => {
-  const { theme } = useTheme();
   const heroRef = useRef(null);
 
   const handleScrollToProjects = () => {
@@ -199,9 +171,6 @@ const HomePage: React.FC = () => {
         {/* Selected Works - Minimal Project Directory */}
         <ProjectDirectory />
 
-        {/* Algorithm Mastery: The Stats */}
-        <CompetitiveProgramming />
-
         {/* Experience & Intellectual Growth */}
         <EducationSection />
 
@@ -209,88 +178,7 @@ const HomePage: React.FC = () => {
         <ContactSection />
 
         {/* Global Footer */}
-        <footer role="contentinfo" className="border-t border-border pt-16 pb-10 px-6 lg:px-20 bg-grad-soft transition-colors duration-500">
-          <div className="max-w-[1400px] mx-auto flex flex-col gap-12">
-            {/* TOP SECTION */}
-            <div className="flex flex-col md:flex-row justify-between gap-12">
-              {/* LEFT - BRAND */}
-              <div className="space-y-4 max-w-sm">
-                <div className="flex items-center gap-3">
-                  <img
-                    src={theme === 'dark' ? PERSONAL_INFO.logos.dark : PERSONAL_INFO.logos.light}
-                    alt={PERSONAL_INFO.logoAlt}
-                    width={36}
-                    height={36}
-                    className="h-8 md:h-9 w-auto object-contain"
-                  />
-                  <h2 className="text-xl font-semibold tracking-tight text-foreground">
-                    {PERSONAL_INFO.name}
-                  </h2>
-                </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Building scalable web applications and AI-powered systems with a focus on performance and real-world impact.
-                </p>
-              </div>
-
-              {/* CENTER - NAV LINKS */}
-              <div className="flex flex-col gap-4 text-sm">
-                <span className="font-semibold text-foreground uppercase tracking-wider">Navigation</span>
-                <a href="/#projects" className="hover:text-primary transition-colors">Projects</a>
-                <a href="/#skills" className="hover:text-primary transition-colors">Skills</a>
-                <a href="/#contact" className="hover:text-primary transition-colors">Contact</a>
-              </div>
-
-              {/* RIGHT - SOCIAL */}
-              <div className="flex flex-col gap-4 text-sm">
-                <span className="font-semibold text-foreground uppercase tracking-wider">Connect</span>
-                <div className="flex flex-wrap gap-4 sm:gap-5">
-                  {SOCIAL_LINKS.map((link, i) => (
-                    <a
-                      key={i}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110 p-1"
-                      title={link.name}
-                      aria-label={`Visit Yuvateja Sainadh on ${link.name} (opens in new tab)`}
-                    >
-                      {IconMap[link.icon]}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* DIVIDER */}
-            <div className="border-t border-border" />
-
-            {/* BOTTOM SECTION */}
-            <div className="flex flex-col sm:flex-row justify-between items-center gap-4 sm:gap-6 text-xs uppercase tracking-widest text-muted-foreground text-center sm:text-left">
-              {/* LEFT */}
-              <div className="flex flex-wrap justify-center sm:justify-start gap-6 sm:gap-8">
-                <span className="cursor-pointer hover:text-primary transition-colors">
-                  Privacy Policy
-                </span>
-                <span className="cursor-pointer hover:text-primary transition-colors">
-                  Terms & Conditions
-                </span>
-              </div>
-
-              {/* CENTER */}
-              <div className="text-center text-xs md:text-sm text-muted-foreground tracking-wide">
-                Turning ideas into scalable systems —{' '}
-                <span className="text-foreground font-semibold">
-                  Yuvateja Sainadh
-                </span>
-              </div>
-
-              {/* RIGHT */}
-              <div>
-                All Rights Reserved © {new Date().getFullYear()}
-              </div>
-            </div>
-          </div>
-        </footer>
+        <Footer />
       </main>
     </>
   );

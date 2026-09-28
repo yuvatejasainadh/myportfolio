@@ -5,14 +5,12 @@
 
 import React from 'react';
 import { motion } from 'motion/react';
-import { SOCIAL_LINKS } from '../constants';
+import { COMPETITIVE_PROGRAMMING } from '../constants';
 import { Button } from './ui/button';
 import { ExternalLink, Terminal } from 'lucide-react';
 
 export const CompetitiveProgramming = () => {
-  const cpLinks = SOCIAL_LINKS.filter(l => 
-    ['LeetCode', 'CodeChef', 'HackerRank', 'Codeforces', 'GeeksforGeeks'].includes(l.name)
-  );
+  const cpLinks = COMPETITIVE_PROGRAMMING;
 
   return (
     <section id="cp" className="py-24 sm:py-32 md:py-40 px-4 sm:px-6 md:px-8 lg:px-24 bg-grad-soft text-foreground dark:text-white rounded-[2.5rem] sm:rounded-[4rem] xl:rounded-[8rem] mx-2 sm:mx-4 my-12 sm:my-20 transition-colors duration-500 border border-border/50 dark:border-none shadow-2xl shadow-black/5 dark:shadow-none overflow-hidden">

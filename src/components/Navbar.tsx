@@ -15,7 +15,7 @@ const navItems = [
   { name: 'About', href: '/#about' },
   { name: 'Skills', href: '/#skills' },
   { name: 'Projects', href: '/#projects' },
-  { name: 'CP', href: '/#cp' },
+  { name: 'Education', href: '/#education' },
   { name: 'Contact', href: '/#contact' },
 ];
 
@@ -84,7 +84,7 @@ export const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['about', 'skills', 'projects', 'cp', 'contact'];
+      const sections = ['about', 'skills', 'projects', 'education', 'contact'];
       const scrollPos = window.scrollY + 100;
       
       for (const section of sections) {
