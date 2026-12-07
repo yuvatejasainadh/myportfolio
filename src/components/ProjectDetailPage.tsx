@@ -17,7 +17,9 @@ import {
   Cpu, 
   Sparkles, 
   ShieldAlert,
-  GitBranch
+  GitBranch,
+  Smartphone,
+  Server
 } from "lucide-react";
 import { PROJECTS, type ProjectStatus } from "../constants";
 import { Navbar } from "./Navbar";
@@ -309,6 +311,34 @@ export const ProjectDetailPage: React.FC = () => {
               </a>
             ) : null}
 
+            {/* Google Play Link */}
+            {project.playStore ? (
+              <a
+                href={project.playStore}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full border border-border bg-white/70 dark:bg-white/5 text-xs font-bold tracking-widest uppercase text-foreground hover:text-primary hover:border-primary transition-all duration-300 w-full sm:w-auto"
+              >
+                <Smartphone size={15} />
+                <span>Google Play</span>
+                <ArrowUpRight size={15} />
+              </a>
+            ) : null}
+
+            {/* Backend Service Link */}
+            {project.backendUrl ? (
+              <a
+                href={project.backendUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-grad-primary text-white text-xs font-bold tracking-widest uppercase shadow-md shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all duration-300 w-full sm:w-auto"
+              >
+                <Server size={15} />
+                <span>Live Backend API</span>
+                <ArrowUpRight size={15} />
+              </a>
+            ) : null}
+
             {/* Public Source Code Link (Only if verified URL exists) */}
             {project.github && project.github !== "#" ? (
               <a
@@ -324,7 +354,7 @@ export const ProjectDetailPage: React.FC = () => {
             ) : null}
 
             {/* Proprietary / In-Development Notice */}
-            {!project.live && (!project.github || project.github === "#") && (
+            {!project.live && !project.playStore && !project.backendUrl && (!project.github || project.github === "#") && (
               <div className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/50 dark:bg-white/5 border border-border text-xs font-mono font-semibold text-muted-foreground w-full sm:w-auto text-center">
                 <Lock size={14} className="text-primary/70 shrink-0" />
                 <span>{project.repoStatusText || "Proprietary Architecture"}</span>

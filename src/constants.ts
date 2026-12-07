@@ -132,6 +132,8 @@ export interface ProjectItem {
   highlights: string[];
   tech: string[];
   live?: string;
+  playStore?: string;
+  backendUrl?: string;
   github?: string;
   repoStatusText?: string;
   seoTitle: string;
@@ -167,53 +169,58 @@ export const PROJECTS: ProjectItem[] = [
     id: "dripzoid-v2",
     slug: "dripzoid-v2",
     title: "Dripzoid V2.0",
-    fullTitle: "Dripzoid V2.0 — Flutter + AskDrip Integration",
-    shortDescription: "Flutter + AskDrip Integration",
+    fullTitle: "Dripzoid V2.0 — AI-Powered Fashion E-Commerce Platform",
+    shortDescription: "Production Fashion E-Commerce Platform + AskDrip V2.0 Integration",
     category: "Fashion-Tech / AI",
-    role: "Co-Founder & Lead Systems Architect",
-    status: "IN DEVELOPMENT",
-    badge: "Fashion-Tech / AI",
-    ecosystem: "Dripzoid Venture",
-    relationship: "Next-generation cross-platform application integrating the AskDrip AI fashion assistant directly into the core user experience.",
+    role: "Co-Founder & Lead Systems Architect (SAI Labs)",
+    status: "COMPLETED & LIVE",
+    badge: "Production Released",
+    ecosystem: "Dripzoid Ecosystem (SAI Labs)",
+    relationship: "Core consumer commerce platform of the Dripzoid Ecosystem, natively integrated with AskDrip V2.0.",
     logo: "/logos/dripzoid-logo.png",
     logoAlt: "Dripzoid logo",
-    description: "Dripzoid V2.0 represents the next evolutionary step of the Dripzoid fashion technology venture. Engineered as a unified cross-platform Flutter application, V2.0 integrates the conversational capabilities of AskDrip V1.0 directly into the core browsing, styling, and checkout journeys.",
+    description: "Dripzoid V2.0 is a production-ready, AI-powered fashion e-commerce platform engineered under SAI Labs (Sainadh Advanced Intelligence Labs). Built with a responsive mobile-first Flutter architecture, it delivers seamless product discovery, shopping cart and wishlist management, user authentication, order tracking, and native integration with the AskDrip V2.0 agentic AI shopping assistant.",
     highlights: [
-      "Unified cross-platform Flutter client for iOS, Android, and Web",
-      "Native integration of AskDrip conversational styling assistant",
-      "Real-time catalog synchronization and dynamic recommendation engine",
-      "Modular component architecture with optimized state management and render cycles"
+      "Production-ready fashion e-commerce platform with responsive mobile-first experience",
+      "Product discovery, catalog browsing, shopping cart, and wishlist management",
+      "User authentication, account management, and end-to-end order tracking",
+      "Native integration with AskDrip V2.0 agentic AI shopping assistant",
+      "Live on Web (dripzoid.yuvatejasainadh.me) and Android via Google Play"
     ],
     tech: ["Flutter", "Dart", "Python", "FastAPI", "REST APIs", "AI Integration"],
-    repoStatusText: "Proprietary Architecture",
-    seoTitle: "Dripzoid V2.0 — Flutter + AskDrip",
-    seoDescription: "Dripzoid V2.0: Next-generation Flutter fashion-tech platform integrating AskDrip AI assistant."
+    live: "https://dripzoid.yuvatejasainadh.me",
+    playStore: "https://play.google.com/store/apps/details?id=com.dripzoid.twa",
+    repoStatusText: "Production Released • Proprietary Architecture",
+    seoTitle: "Dripzoid V2.0 — AI-Powered Fashion E-Commerce Platform",
+    seoDescription: "Dripzoid V2.0: Production-ready AI-powered fashion e-commerce platform with AskDrip V2.0 agentic shopping assistant."
   },
   {
-    id: "askdrip-v1",
-    slug: "askdrip-v1",
-    title: "AskDrip V1.0",
-    fullTitle: "AskDrip V1.0 — AI Fashion Assistant",
-    shortDescription: "AI Fashion Assistant",
-    category: "AI Fashion Assistant",
-    role: "Applied AI Developer",
-    status: "COMPLETED",
-    badge: "AI Fashion Assistant",
-    ecosystem: "Dripzoid Venture",
-    relationship: "AskDrip V1.0 is completed and its conversational intelligence is now available as part of Dripzoid V2.0.",
+    id: "askdrip-v2",
+    slug: "askdrip-v2",
+    title: "AskDrip V2.0",
+    fullTitle: "AskDrip V2.0 — Agentic AI Fashion Shopping Assistant",
+    shortDescription: "Agentic AI Shopping Assistant & Tool Orchestration",
+    category: "Agentic AI / Fashion-Tech",
+    role: "Applied AI Engineer & Systems Architect (SAI Labs)",
+    status: "COMPLETED & LIVE",
+    badge: "Production Released",
+    ecosystem: "Dripzoid Ecosystem (SAI Labs)",
+    relationship: "The intelligent agentic layer of the Dripzoid Ecosystem, evolved from conversational fashion assistant to autonomous shopping agent.",
     logo: "/logos/askdrip-logo.png",
     logoAlt: "AskDrip logo",
-    description: "AskDrip V1.0 is an AI-powered conversational fashion assistant developed within the Dripzoid ecosystem. It parses user intent, style preferences, and aesthetic constraints to provide real-time personalized wardrobe recommendations and semantic product discovery.",
+    description: "AskDrip V2.0 is the intelligent agentic layer of the Dripzoid Ecosystem. Evolved from a conversational fashion assistant into a full agentic shopping assistant, it combines LLM-powered conversational intelligence with backend tool orchestration and Dripzoid commerce APIs to deliver personalized outfit recommendations, color coordination, agentic cart and wishlist management, and order tracking assistance.",
     highlights: [
-      "Conversational recommendation engine tailored to user style profiles",
-      "Semantic product catalog search and natural language intent parsing",
-      "Deep integration with Dripzoid inventory and customer styling pipeline",
-      "Transitioned into core feature set for Dripzoid V2.0"
+      "AI-powered fashion recommendations, personalized outfits, and color coordination",
+      "Conversational product discovery and context-aware multi-turn interactions",
+      "Agentic cart & wishlist management (add/remove items via natural language)",
+      "Order tracking assistance and backend tool orchestration via Dripzoid commerce APIs",
+      "Deployed production backend service on Render (askdrip-backend.onrender.com)"
     ],
-    tech: ["Python", "NLP", "LLM Integration", "React", "Node.js", "Vector Search"],
-    repoStatusText: "Integrated Venture Product",
-    seoTitle: "AskDrip V1.0 — AI Fashion Assistant",
-    seoDescription: "AskDrip V1.0: AI-powered fashion assistant developed within the Dripzoid ecosystem."
+    tech: ["Python", "FastAPI", "LLM Integration", "Agentic AI", "Tool Orchestration", "REST APIs"],
+    backendUrl: "https://askdrip-backend.onrender.com",
+    repoStatusText: "Production Released • Live Backend Service",
+    seoTitle: "AskDrip V2.0 — Agentic AI Fashion Shopping Assistant",
+    seoDescription: "AskDrip V2.0: Agentic AI fashion shopping assistant with LLM tool orchestration, conversational discovery, and cart/wishlist automation."
   },
   {
     id: "dripzoid-automation",
